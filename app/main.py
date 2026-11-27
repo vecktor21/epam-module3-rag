@@ -27,13 +27,16 @@ def health():
 async def upload(files: list[UploadFile] = File(...)):
     results = []
     for f in files:
+        filename = f.filename or ""
         try:
-            n = ingest.ingest_file(f.filename or "", await f.read())
-            results.append({"file": f.filename, "chunks": n, "status": "ingested"})
+            ingest.check_supported(filename)  # reject before reading
         except ValueError as exc:
-            results.append({"file": f.filename, "status": "error", "detail": str(exc)})
+            raise HTTPException(400, str(exc))
+        try:
+            n = ingest.ingest_file(filename, await f.read())
+            results.append({"file": filename, "chunks": n, "status": "ingested"})
         except Exception as exc:
-            raise HTTPException(500, f"Failed on {f.filename}: {exc}")
+            raise HTTPException(500, f"Failed on {filename}: {exc}")
     return {"results": results}
 
 
@@ -41,5 +44,7 @@ async def upload(files: list[UploadFile] = File(...)):
 def query(req: QueryRequest):
     try:
         return rag.answer(req.question, req.top_k)
+    except rag.IndexNotReady as exc:
+        raise HTTPException(404, str(exc))
     except Exception as exc:
         raise HTTPException(500, str(exc))

@@ -39,15 +39,24 @@ def get_index():
     return get_pinecone().Index(config.PINECONE_INDEX_NAME)
 
 
+def check_dimension() -> None:
+    """Verify that the configured EMBEDDING_DIM matches the actual embedding size."""
+    dim = len(get_embeddings().embed_query("dimension probe"))
+    if dim != config.EMBEDDING_DIM:
+        raise RuntimeError(
+            f"Embedding model '{config.EMBEDDING_MODEL}' returns {dim} dims but "
+            f"EMBEDDING_DIM={config.EMBEDDING_DIM}. Fix EMBEDDING_DIM and use a new "
+            f"PINECONE_INDEX_NAME."
+        )
+
+
 def get_vectorstore() -> PineconeVectorStore:
     return PineconeVectorStore(index=get_index(), embedding=get_embeddings())
 
 
 def delete_source(source: str) -> None:
-    """Delete all vectors whose metadata 'source' equals the filename."""
-    index = get_index()
-    try:
-        index.delete(filter={"source": {"$eq": source}})
-    except Exception as exc:  # serverless: delete-by-filter fails with 404 on empty namespace
-        if "404" not in str(exc) and "not found" not in str(exc).lower():
-            raise
+    """Delete all vectors whose metadata 'source' equals the filename.
+
+    Raises pinecone.NotFoundException if there is nothing to delete yet.
+    """
+    get_index().delete(filter={"source": {"$eq": source}})
