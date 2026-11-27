@@ -24,7 +24,11 @@ def health():
 
 
 @app.post("/upload")
-async def upload(files: list[UploadFile] = File(...)):
+async def upload(
+    files: list[UploadFile] = File(
+        ..., json_schema_extra={"items": {"type": "string", "format": "binary"}}
+    ),
+):
     results = []
     for f in files:
         filename = f.filename or ""
