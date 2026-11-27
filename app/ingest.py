@@ -38,8 +38,10 @@ def parse_and_chunk(filename: str, content: bytes) -> list[Document]:
         overlap=config.CHUNK_OVERLAP,
     )
     docs = []
+    print(f"chunked to {len(chunks)} chunks")
     for el in chunks:
         text = (el.text or "").strip()
+        print(f"text of chunk: {text}")
         if not text:
             continue
         meta = {"source": filename}
