@@ -7,13 +7,13 @@ from dotenv import load_dotenv
 load_dotenv()
 
 PINECONE_API_KEY = os.getenv("PINECONE_API_KEY", "")
-PINECONE_INDEX_NAME = os.getenv("PINECONE_INDEX_NAME", "epam-rag")
+PINECONE_INDEX_NAME = os.getenv("PINECONE_INDEX_NAME", "epam-rag-multilingual")
 PINECONE_CLOUD = os.getenv("PINECONE_CLOUD", "aws")
 PINECONE_REGION = os.getenv("PINECONE_REGION", "us-east-1")
 
-EMBEDDING_MODEL = os.getenv("EMBEDDING_MODEL", "nomic-embed-text")
-# MUST match the output size of EMBEDDING_MODEL (nomic-embed-text = 768).
-EMBEDDING_DIM = int(os.getenv("EMBEDDING_DIM", "768"))
+EMBEDDING_MODEL = os.getenv("EMBEDDING_MODEL", "bge-m3")
+# MUST match the output size of EMBEDDING_MODEL (bge-m3 = 1024).
+EMBEDDING_DIM = int(os.getenv("EMBEDDING_DIM", "1024"))
 
 OLLAMA_BASE_URL = os.getenv("OLLAMA_BASE_URL", "http://localhost:11434")
 OLLAMA_MODEL = os.getenv("OLLAMA_MODEL", "smallthinker")

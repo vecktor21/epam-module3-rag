@@ -13,10 +13,10 @@ python -m venv .venv
 .venv\Scripts\activate
 pip install -r requirements.txt
 ollama pull smallthinker
-ollama pull nomic-embed-text
+ollama pull bge-m3
 copy .env.example .env
 ```
-Edit `.env` and set `PINECONE_API_KEY`. Embedding is `nomic-embed-text` with `EMBEDDING_DIM=768`. For a different embedding model, change `EMBEDDING_MODEL`, `EMBEDDING_DIM` and use a new `PINECONE_INDEX_NAME` (the index is created automatically on first upload).
+Edit `.env` and set `PINECONE_API_KEY`. Embeddings use multilingual `bge-m3` with `EMBEDDING_DIM=1024` for Russian and other languages. When switching embedding models, change `EMBEDDING_MODEL` and `EMBEDDING_DIM`, use a new `PINECONE_INDEX_NAME` (created automatically on first upload), and re-upload all documents to that index.
 
 Optionally regenerate sample documents: `python scripts/generate_sample_docs.py`
 

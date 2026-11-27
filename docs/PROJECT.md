@@ -35,7 +35,7 @@ Sample questions: "How much is the home-office stipend?", "What are the core hou
 
 ## Technical details
 - Python, LangChain, FastAPI + uvicorn, Pinecone serverless (cosine), Unstructured (`partition_docx`, `partition_pptx`), Ollama.
-- **Embedding model: `nomic-embed-text` (Ollama), dimension 768.** Configured via `EMBEDDING_MODEL` and `EMBEDDING_DIM`. To use another model: change both and set a **new** `PINECONE_INDEX_NAME`; the app creates the index with that dimension and refuses to run against an index of a different dimension.
+- **Embedding model: multilingual `bge-m3` (Ollama), dimension 1024.** To switch embedding models, change `EMBEDDING_MODEL` and `EMBEDDING_DIM`, set a **new** `PINECONE_INDEX_NAME`, then re-upload all documents to the new index. The app creates the index with that dimension and refuses to run against an index of a different dimension.
 - LLM: `smallthinker` (any `<think>` blocks are stripped from the output).
 
 ## Requirements
