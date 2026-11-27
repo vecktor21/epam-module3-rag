@@ -1,0 +1,11 @@
+fastapi
+uvicorn
+python-multipart
+python-dotenv
+langchain-core
+langchain-ollama
+langchain-pinecone
+langchain-text-splitters
+unstructured[docx,pptx]
+python-docx
+python-pptx
