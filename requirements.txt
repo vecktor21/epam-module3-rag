@@ -5,6 +5,9 @@ python-dotenv
 langchain-core
 langchain-ollama
 langchain-pinecone
+langchain-postgres
+psycopg[binary]
+pgvector
 langchain-text-splitters
 unstructured[docx,pptx]
 python-docx

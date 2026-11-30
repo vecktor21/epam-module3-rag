@@ -1,4 +1,4 @@
-"""Ingestion: parse (Unstructured) -> chunk -> embed -> Pinecone, plus raw file storage."""
+"""Ingestion: parse (Unstructured) -> chunk -> embed -> vector store, plus raw file storage."""
 from io import BytesIO
 from pathlib import Path
 
@@ -9,7 +9,7 @@ from unstructured.partition.docx import partition_docx
 from unstructured.partition.pptx import partition_pptx
 
 from app import config
-from app.vectorstore import check_dimension, delete_source, ensure_index, get_vectorstore
+from app.store import check_dimension, delete_source, ensure_index, get_vectorstore
 
 PARTITIONERS = {".docx": partition_docx, ".pptx": partition_pptx}
 

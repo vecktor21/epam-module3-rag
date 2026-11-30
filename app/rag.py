@@ -1,7 +1,7 @@
-"""RAG join: query -> embed -> Pinecone search -> prompt + context -> LLM."""
+"""RAG join: query -> embed -> vector search -> prompt + context -> LLM."""
 from app import config
 from app.llm import ask
-from app.vectorstore import check_dimension, ensure_index, get_vectorstore
+from app.store import check_dimension, ensure_index, get_vectorstore
 
 PROMPT = """You answer questions using ONLY the context below.
 

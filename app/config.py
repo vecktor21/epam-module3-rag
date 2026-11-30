@@ -6,10 +6,18 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
+# pgvector (default) or pinecone
+VECTOR_BACKEND = os.getenv("VECTOR_BACKEND", "pgvector")
+
 PINECONE_API_KEY = os.getenv("PINECONE_API_KEY", "")
 PINECONE_INDEX_NAME = os.getenv("PINECONE_INDEX_NAME", "epam-rag-multilingual")
 PINECONE_CLOUD = os.getenv("PINECONE_CLOUD", "aws")
 PINECONE_REGION = os.getenv("PINECONE_REGION", "us-east-1")
+
+PG_CONNECTION_STRING = os.getenv(
+    "PG_CONNECTION_STRING", "postgresql+psycopg://rag:ragpass@localhost:5432/rag"
+)
+PG_COLLECTION = os.getenv("PG_COLLECTION", "epam_rag")
 
 EMBEDDING_MODEL = os.getenv("EMBEDDING_MODEL", "bge-m3")
 # MUST match the output size of EMBEDDING_MODEL (bge-m3 = 1024).

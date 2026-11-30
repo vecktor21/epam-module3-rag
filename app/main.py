@@ -19,7 +19,7 @@ def health():
         "llm": config.OLLAMA_MODEL,
         "embedding_model": config.EMBEDDING_MODEL,
         "embedding_dim": config.EMBEDDING_DIM,
-        "index": config.PINECONE_INDEX_NAME,
+        "vector_backend": config.VECTOR_BACKEND,
     }
 
 
